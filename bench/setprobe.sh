@@ -1,0 +1,1 @@
+D=$(awk '/^TX_DUE /{print $2}' example.sym|tr -d '#'); sed -i -E "s/z.pc==t0&&ram\[0x[0-9A-Fa-f]+\]>mdue\)\{mdue=ram\[0x[0-9A-Fa-f]+\]/z.pc==t0\&\&ram[0x$D]>mdue){mdue=ram[0x$D]/" emu.c; gcc -O2 -w -o emu emu.c

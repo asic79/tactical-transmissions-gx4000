@@ -1,0 +1,3 @@
+*.sym
+*.raw
+__pycache__/
